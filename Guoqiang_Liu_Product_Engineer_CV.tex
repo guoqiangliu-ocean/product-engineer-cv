@@ -1,0 +1,114 @@
+\documentclass[a4paper,10pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo}
+\usepackage[margin=1.25cm]{geometry}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{tabularx}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+
+\definecolor{navy}{RGB}{18,43,72}
+\definecolor{blue}{RGB}{40,96,158}
+\definecolor{gray}{RGB}{85,91,99}
+\definecolor{rule}{RGB}{188,203,219}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlist[itemize]{leftmargin=1.25em,itemsep=1.2pt,topsep=2pt,parsep=0pt}
+\titleformat{\section}{\large\bfseries\color{navy}}{}{0pt}{}[\vspace{1pt}{\color{rule}\titlerule}]
+\titlespacing*{\section}{0pt}{7pt}{3pt}
+
+\newcommand{\role}[4]{%
+  \begin{tabularx}{\textwidth}{@{}Xr@{}}
+    \textbf{#1} --- \textcolor{blue}{#2} & \textcolor{gray}{#4}\\[-1pt]
+    \multicolumn{2}{@{}l@{}}{\small\textcolor{gray}{#3}}
+  \end{tabularx}%
+}
+
+\begin{document}
+
+{\LARGE\bfseries\color{navy} Guoqiang Liu}\hfill
+{\small Abu Dhabi, UAE}
+
+\vspace{2pt}
+{\large\color{blue} Full-Stack Product Engineer --- TypeScript, Real-Time Data, Solana Verification}
+
+\vspace{3pt}
+{\small
+\href{mailto:guoqiang.liu@ku.ac.ae}{guoqiang.liu@ku.ac.ae}
+\enspace$\cdot$\enspace
+\href{https://github.com/guoqiangliu-ocean}{github.com/guoqiangliu-ocean}
+\enspace$\cdot$\enspace
+\href{https://guoqiangliu-ocean.github.io/}{guoqiangliu-ocean.github.io}
+}
+
+\section{Profile}
+
+Full-stack builder and research scientist who ships auditable data products from ingestion to public deployment. Recent work combines Next.js, TypeScript, React, authenticated sports APIs, deterministic decision engines, testable evidence receipts, and read-only Solana/Anchor verification. Strong background in scientific computing, operational modelling, data quality, and explaining complex systems precisely. Based in the UAE and comfortable owning ambiguous MVP work end to end.
+
+\section{Selected Shipped Products}
+
+\textbf{OddPulse --- Auditable Odds-Movement Agent}\hfill
+\href{https://oddpulse-agent.oddpulse-txline-2026.workers.dev/}{Live}
+\enspace$\cdot$\enspace
+\href{https://github.com/guoqiangliu-ocean/oddpulse}{Source}
+\enspace$\cdot$\enspace
+\href{https://youtu.be/X7bHzndiUsc}{Demo}
+
+\begin{itemize}
+  \item Shipped a Next.js/TypeScript product that ingests authenticated TxLINE football fixtures and odds through a server-only adapter, normalizes provider data, and explains multi-source market movement.
+  \item Built device-local audit history, bounded retries and caching, strict provenance checks, security headers, automated edge-case tests, and a public Cloudflare deployment.
+  \item Added fail-closed Solana verification that checks record identity, timestamps, Merkle-proof inputs, PDA coherence, and read-only \texttt{validateOdds} simulation without signing or submitting transactions.
+\end{itemize}
+
+\textbf{SettleTrace --- Proof-to-Receipt Resolution Sidecar}\hfill
+\href{https://settletrace.oddpulse-txline-2026.workers.dev/}{Live}
+\enspace$\cdot$\enspace
+\href{https://github.com/guoqiangliu-ocean/settletrace}{Source}
+\enspace$\cdot$\enspace
+\href{https://youtu.be/WCR1Ut4LyvI}{Demo}
+
+\begin{itemize}
+  \item Shipped a separate market-resolution UI and API with explicit finality, fixture, sequence, proof, and decision gates.
+  \item Designed canonical JSON and SHA-256 receipts, machine-readable failure states, an independent verifier, OpenAPI documentation, and a consumer envelope for downstream integrations.
+  \item Kept the production path non-custodial and read-only: no keys, wallet prompts, custody, orders, or broadcasts.
+\end{itemize}
+
+\section{Technical Skills}
+
+\begin{tabularx}{\textwidth}{@{}>{\bfseries\color{navy}}l X@{}}
+Product engineering & TypeScript, JavaScript, Next.js, React, Node.js, REST/OpenAPI, responsive UI, PWA-ready web architecture\\
+Data and reliability & Typed provider adapters, schema normalization, deterministic state machines, provenance, caching, retries, audit trails, SHA-256 receipts\\
+Solana and delivery & Solana web3.js, Anchor clients, PDA derivation, read-only RPC simulation, Cloudflare Workers, Wrangler, Git/GitHub, CI-oriented tests\\
+Scientific computing & Python, MATLAB, numerical models, data assimilation, remote sensing, reproducibility\\
+\end{tabularx}
+
+\section{Professional Experience}
+
+\role{Senior Research Scientist}{Khalifa University}{Abu Dhabi, UAE}{2024--Present}
+\begin{itemize}
+  \item Lead computational research spanning coupled environmental models, satellite data, data-assimilation workflows, and technical delivery with multidisciplinary teams.
+\end{itemize}
+
+\role{Research Scientist II}{Fisheries and Oceans Canada, Bedford Institute of Oceanography}{Dartmouth, Canada}{2019--2024}
+\begin{itemize}
+  \item Built and operated multi-scale ocean--wave modelling and ensemble workflows for marine safety and decision support; translated research requirements into reproducible systems and stakeholder-facing outputs.
+\end{itemize}
+
+\role{Research Associate / Postdoctoral Researcher}{Dalhousie University}{Halifax, Canada}{2015--2019}
+
+\section{Education and Evidence}
+
+\begin{tabularx}{\textwidth}{@{}Xr@{}}
+\textbf{Ph.D., Physical Oceanography}, University of Chinese Academy of Sciences & 2011\\
+\textbf{B.A., Physics}, Shandong Normal University & 2007
+\end{tabularx}
+
+\vspace{2pt}
+{\small\textcolor{gray}{Author or co-author of 25+ peer-reviewed papers; experienced in technical review, mentoring, and high-stakes scientific communication. References available on request.}}
+
+\end{document}
